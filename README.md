@@ -191,6 +191,14 @@ tests/                离线测试（Node / Playwright / Python）
 - **不要提交到仓库或公开发布**：`data/`、`logs/`、`/host/f50-app/reef/state.json`、`private/`、`reef/auth`、订阅链接、`/root/.deepseek-chat/`、API Key、登录 Cookie、`data/auth.json`、`openclaw-chat-auth.json`、`vapid.json` 等。本公开副本已排除这些内容，`docs/showcase/` 才是可公开的脱敏截图。
 - Root/刷机/改机有变砖风险；请参考公开的 [Root 指南](https://github.com/yukinsnow/f50pro-b28-root-guide) 并自行评估。
 
+## 赞赏
+
+如果这个项目对你有帮助，欢迎请我喝杯咖啡 ☕
+
+<p align="center">
+  <a href="https://buy.stripe.com/aFa9AV1vKfSDfTY88Tc3m00"><img src="docs/buy-me-a-coffee.svg" width="288" alt="请我喝杯咖啡 · Buy me a coffee：点击或扫描二维码，通过 Stripe 支持 Yukinsnow 的开源项目"></a>
+</p>
+
 ## 许可证
 
 [MIT](LICENSE) © 2026 yukinsnow。本项目与中兴通讯、网易 UU、中国移动/联通/电信/广电等第三方无隶属或官方关联；相关名称仅用于说明兼容与接入对象。
