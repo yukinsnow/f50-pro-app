@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>更新 F50 网页</title><style>body{font:16px -apple-system,sans-serif;background:#edf3fc;color:#17253b;padding:48px 24px;line-height:1.7}main{max-width:420px;margin:auto;background:white;border-radius:22px;padding:24px}a{color:#326dff}</style><main><h2>正在更新网页…</h2><p id="state">清理网页文件缓存，保留登录和自定义设置。</p><a id="back" href="./">返回控制台</a></main><script>
+(async function(){
+ var state=document.getElementById('state'),stamp=Date.now();
+ var target=new URL('./',location.href);target.searchParams.set('_update',stamp);
+ var hash=new URL(location.href).searchParams.get('hash');if(hash)target.hash=hash;
+ document.getElementById('back').href=target.href;
+ try{
+  if('caches' in window){try{var keys=await caches.keys();await Promise.all(keys.filter(function(k){return k.indexOf('f50-offline-')!==0;}).map(function(k){return caches.delete(k);}));}catch(e){}}
+  if('serviceWorker' in navigator){try{await Promise.race([navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.map(function(r){return r.update().catch(function(){});}));}),new Promise(function(r){setTimeout(r,2000);})]);}catch(e){}}
+  state.textContent='正在获取最新网页…';
+  var response=await fetch(target.href,{cache:'no-store',credentials:'same-origin'});if(!response.ok)throw Error('网络暂时不可用');
+  location.replace(target.href);
+ }catch(e){state.textContent='更新未完成：'+e.message+'。请检查网络后重新打开此页，或点击下方返回。';}
+})();
+</script></html>

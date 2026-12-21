@@ -1,0 +1,15 @@
+#!/system/bin/sh
+# Same device session as sms/list. Do not duplicate the cookie secret here.
+export PATH=/system/bin:$PATH
+F50_SMS_AUTH_ONLY=1
+. "$(dirname "$0")/list" || exit 1
+fail() {
+  printf 'Status: %s\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"ok":false,"error":"%s"}\n' "$1" "$2"
+  exit 0
+}
+[ "$REQUEST_METHOD" = POST ] || fail 405 '只允许 POST'
+case "$CONTENT_TYPE" in application/json|application/json\;*) ;; *) fail 415 '需要 JSON 请求' ;; esac
+case "$CONTENT_LENGTH" in ''|*[!0-9]*) fail 400 '请求长度无效' ;; esac
+[ "$CONTENT_LENGTH" -gt 0 ] && [ "$CONTENT_LENGTH" -le 8192 ] || fail 413 '请求长度无效'
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n'
+head -c "$CONTENT_LENGTH" | /system/bin/curl -sS -m 28 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8091/sms/read || printf '{"ok":false,"error":"无法确认已读状态，请刷新重试"}'

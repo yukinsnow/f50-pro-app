@@ -1,0 +1,22 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; AND=/proc/1/root; else D=/data/adb/openclaw/rootfs/host/f50-app; AND=; fi
+. "$D/cgi-auth.sh"
+cgi_auth_check || {
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"unauthorized"}\n'
+  exit 0
+}
+export PATH=/system/bin:$PATH
+C=/system/bin/curl
+G=http://192.168.0.1:8080/goform
+H1='Referer: http://192.168.0.1:8080/'
+H2='X-Requested-With: XMLHttpRequest'
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n'
+ON=$(printf '%s' "$QUERY_STRING" | sed -n 's/.*on=\([01]\).*/\1/p')
+if [ -z "$ON" ]; then
+  V=$($C -s -m 6 "$G/goform_get_cmd_process?isTest=false&multi_data=1&cmd=ConnectionMode" | "$D/jq" -r '.autoConnectWhenRoaming // "off"' 2>/dev/null)
+  if [ "$V" = "on" ]; then printf '{"on":true}\n'; else printf '{"on":false}\n'; fi
+  exit 0
+fi
+VAL=on; [ "$ON" = "0" ] && VAL=off
+$C -s -m 8 -X POST "$G/goform_set_cmd_process" -H "$H1" -H "$H2" -d "goformId=SET_CONNECTION_MODE&ConnectionMode=auto_dial&dial_roam_setting_option=$VAL&isTest=false&notCallback=true" >/dev/null 2>&1
+printf '{"ok":true,"on":%s}\n' "$([ "$ON" = "1" ] && echo true || echo false)"

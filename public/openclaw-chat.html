@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#eef3fb">
+<title>DeepSeek 对话</title>
+<style>
+  :root{--bg:#eef3fb;--card:#ffffff;--ink:#111418;--ink-2:#6b7280;--ink-3:#9aa1ac;--line:#e6ebf3;--blue:#2f6bff;--shadow:0 2px 10px rgba(17,35,74,.06)}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif;font-size:15px;line-height:1.45;-webkit-text-size-adjust:100%}
+  .app{position:relative;max-width:460px;height:100%;margin:0 auto;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+  header{display:flex;align-items:center;gap:10px;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line);flex:0 0 auto}
+  header a{color:var(--blue);text-decoration:none;font-size:15px}
+  header h1{font-size:16px;font-weight:600;margin:0;flex:1}
+  header .hint{font-size:12px;color:var(--ink-3)}
+  #log{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:82%;padding:10px 13px;border-radius:16px;white-space:pre-wrap;word-break:break-word;line-height:1.5;box-shadow:var(--shadow);font-size:15px}
+  .me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}
+  .ai{align-self:flex-start;background:var(--card);color:var(--ink);border-bottom-left-radius:6px}
+  .err{align-self:flex-start;background:#fdecec;color:#b42318}
+  form{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);flex:0 0 auto}
+  textarea{flex:1;min-width:0;resize:none;height:42px;max-height:120px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-family:inherit;font-size:16px}
+  button{flex:0 0 auto;background:var(--blue);color:#fff;border:0;border-radius:14px;height:42px;padding:0 18px;font-family:inherit;font-size:15px;font-weight:600}
+  button:disabled{opacity:.5}
+  #gate{position:fixed;inset:0;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:10}
+  #gate .box{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:24px 22px;width:min(320px,88vw);display:flex;flex-direction:column;gap:12px;align-items:stretch}
+  #gate .t{color:var(--ink-2);text-align:center}
+  #gate input{height:42px;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:0 12px;font-family:inherit;font-size:16px}
+  #gate button{width:100%}
+  #pwerr{color:#b42318;font-size:13px;min-height:18px;text-align:center}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="box">
+    <div class="t">请输入对话页面密码</div>
+    <input id="pw" type="password" autocomplete="current-password" placeholder="密码">
+    <button id="pwb" type="button">进入</button>
+    <div id="pwerr"></div>
+  </div>
+</div>
+<div class="app">
+  <header>
+    <a href="/" id="back">‹ 返回</a>
+    <h1>DeepSeek</h1>
+    <span class="hint">F50 终端助手</span>
+  </header>
+  <div id="log"><div class="msg ai">你好，我是 F50 上的终端助手。回复可能需要十几秒。</div></div>
+  <form id="f">
+    <textarea id="t" rows="1" placeholder="说点什么…"></textarea>
+    <button id="b" type="submit">发送</button>
+  </form>
+</div>
+<script>
+(function () {
+  var log = document.getElementById('log'), t = document.getElementById('t');
+  var b = document.getElementById('b'), f = document.getElementById('f');
+  var gate = document.getElementById('gate'), pw = document.getElementById('pw');
+  var pwb = document.getElementById('pwb'), pwerr = document.getElementById('pwerr');
+  function add(cls, text) {
+    var d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text;
+    log.appendChild(d); log.scrollTop = log.scrollHeight; return d;
+  }
+  function showGate() { gate.style.display = 'flex'; pw.focus(); }
+  document.getElementById('back').addEventListener('click', function (e) {
+    e.preventDefault(); if (history.length > 1) history.back(); else location.href = '/';
+  });
+  pwb.addEventListener('click', function () {
+    pwerr.textContent = '';
+    fetch('/api/openclaw/unlock', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: pw.value })
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error(j.error || ('HTTP ' + r.status));
+        pw.value = ''; gate.style.display = 'none'; t.focus();
+      });
+    }).catch(function (err) { pwerr.textContent = err.message; });
+  });
+  pw.addEventListener('keydown', function (e) { if (e.key === 'Enter') pwb.click(); });
+  fetch('/api/openclaw/status', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
+    .then(function (j) { if (!j.unlocked) showGate(); }).catch(function () {});
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = t.value.trim();
+    if (!text || b.disabled) return;
+    add('me', text); t.value = ''; b.disabled = true;
+    var wait = add('ai', '…');
+    fetch('/api/openclaw/chat', {
+      method: 'POST', credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text })
+    }).then(function (r) {
+      if (r.status === 401) { wait.className = 'msg err'; wait.textContent = '需要先输入对话页面密码'; showGate(); throw new Error('locked'); }
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.text();
+    }).then(function (s) {
+      wait.textContent = s.trim() || '(空回复)';
+    }).catch(function (err) {
+      if (err.message !== 'locked') { wait.className = 'msg err'; wait.textContent = '出错：' + err.message; }
+    }).then(function () { b.disabled = false; t.focus(); });
+  });
+  t.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); f.dispatchEvent(new Event('submit', { cancelable: true })); }
+  });
+})();
+</script>
+</body>
+</html>

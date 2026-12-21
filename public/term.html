@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>F50 终端</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0f14;color:#e6edf3;font:15px -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif}
+  .wrap{display:flex;flex-direction:column;height:100%;padding-top:env(safe-area-inset-top)}
+  header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#111820;border-bottom:1px solid #1e2a36;flex:0 0 auto}
+  header a{color:#7cb7ff;text-decoration:none;font-size:15px;display:flex;align-items:center;gap:4px}
+  header h1{font-size:15px;font-weight:600;margin:0;flex:1}
+  header .hint{font-size:11px;color:#6b7d8f}
+  iframe{flex:1;border:0;width:100%;background:#000}
+  .offline{display:none;padding:24px;text-align:center;color:#93a4b5}
+  iframe.stale{display:none}
+  .offline.show{display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="/" id="back">‹ 返回</a>
+    <h1>F50 终端</h1>
+    <span class="hint">SSH Console</span>
+  </header>
+  <iframe id="term" src="/term/" title="F50 终端"></iframe>
+  <div class="offline" id="offline">终端服务离线，检查 f50-term 服务</div>
+</div>
+<script>
+  document.getElementById('back').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (history.length > 1) history.back(); else location.href = '/';
+  });
+  var f = document.getElementById('term');
+  var timer = setTimeout(function () {
+    try { if (!f.contentDocument || !f.contentDocument.body) return; } catch (e) { return; }
+    if (!f.contentDocument.querySelector('.xterm')) {
+      f.classList.add('stale');
+      document.getElementById('offline').classList.add('show');
+    }
+  }, 12000);
+  f.addEventListener('load', function () { clearTimeout(timer); });
+</script>
+</body>
+</html>

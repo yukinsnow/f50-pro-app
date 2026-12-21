@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="F50 Pro">
+<meta name="theme-color" content="#dbe8f9">
+<link rel="icon" href="icon.svg?v=box01" type="image/svg+xml">
+<link rel="alternate icon" href="favicon.ico?v=box01">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=box01">
+<link rel="manifest" href="manifest.json?v=box01">
+<link rel="stylesheet" href="style.css?v=4a5b75fcb2262adb">
+<title>F50 Pro</title>
+<script>window.APP_BUILD = "4a5b75fcb2262adb";</script>
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 4 L7 12 L15 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M19.4 13.2a7.7 7.7 0 0 0 0-2.4l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.1-1.2L14.6 3H9.4L9 5.6a7.6 7.6 0 0 0-2.1 1.2l-2.3-.9-2 3.4 2 1.5a7.7 7.7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-.9c.6.5 1.4.9 2.1 1.2l.4 2.6h5.2l.4-2.6c.8-.3 1.5-.7 2.1-1.2l2.3.9 2-3.4-2-1.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 8.5a14 14 0 0 1 18 0M6.2 12a9.4 9.4 0 0 1 11.6 0M9.3 15.6a4.8 4.8 0 0 1 5.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-nfc" viewBox="0 0 24 24"><path d="M5 4h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 8h5M7 11h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M16 9.5a3.6 3.6 0 0 1 0 5M18.6 7a7 7 0 0 1 0 10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6l7-3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.8 12.2l2.2 2.2 4.3-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-broadcast" viewBox="0 0 24 24"><path d="M12 4v9" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><circle cx="12" cy="16.5" r="2.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M6.5 7.5a8 8 0 0 0 0 9M17.5 7.5a8 8 0 0 1 0 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M12 17l4-5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 3.5 10L15 12h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 8h10l-3-3M17 16H7l3 3" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.4 2.3 3.6 5.2 3.6 8.5s-1.2 6.2-3.6 8.5c-2.4-2.3-3.6-5.2-3.6-8.5S9.6 5.8 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-signal" viewBox="0 0 24 24"><path d="M4 17v-4M9 17V9M14 17V6M19 17V4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M18 8.5h1.5A1.5 1.5 0 0 1 21 10v8a1.5 1.5 0 0 1-1.5 1.5H8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="4.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7 10v4M5 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="16.5" cy="11" r="1.1" fill="currentColor"/><circle cx="18.8" cy="13.4" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-devices" viewBox="0 0 24 24"><rect x="2.5" y="5" width="11" height="8" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 17h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><rect x="15" y="9" width="6.5" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 3.5v6.5M12 14v6.5" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="i-upgrade" viewBox="0 0 24 24"><path d="M12 19V6M7.5 10.5L12 6l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a14 14 0 0 1-7-7l2-2-2-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17h6M10 20h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3.5a5.5 5.5 0 0 1 3.3 9.9c-.5.4-.8.9-.8 1.5v.6H9.5v-.6c0-.6-.3-1.1-.8-1.5A5.5 5.5 0 0 1 12 3.5Z" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+  <symbol id="i-sms" viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 16.5H9L4.5 20V16.5A1.5 1.5 0 0 1 3 15V7A1.5 1.5 0 0 1 4 5.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M7.5 9.5h9M7.5 12.5h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-deepseek" viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 3.5V16H6.5A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><circle cx="9" cy="10" r="1.1" fill="currentColor"/><circle cx="12.5" cy="10" r="1.1" fill="currentColor"/><circle cx="16" cy="10" r="1.1" fill="currentColor"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10V7.6a4 4 0 0 1 8 0V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2 2 0 0 1 6 3.5h5v17H6a2 2 0 0 1-2-2v-13Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M20 5.5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 0 2-2v-13Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3.5v8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M7.2 6.8a7.5 7.5 0 1 0 9.6 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15L6 16.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  <symbol id="i-sim" viewBox="0 0 24 24"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><rect x="8.5" y="11" width="7" height="6.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 11v6.5" stroke="currentColor" stroke-width="1.2"/></symbol>
+  <symbol id="i-clash" viewBox="0 0 24 24"><path d="M12 2.8l7.6 4.4v9L12 20.6 4.4 16.2v-9L12 2.8Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 7.4l3.7 2.2v4.4L12 16.2l-3.7-2.2V9.6L12 7.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7.2 9.6l3 2.8-3 2.8M12.4 15.4h4.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M14 14h3v3h-3zM20 14v-.5M14 20h3M20 18v3" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 6 12 6s9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="nav">
+    <span class="nav-spacer" aria-hidden="true"></span>
+    <h1 class="nav-title">F50 Pro</h1>
+    <button class="nav-btn" id="settingsBtn" aria-label="设置"><svg><use href="#i-gear"/></svg></button>
+  </header>
+
+  <main class="scroll" id="scroll">
+    <div class="connection-bar" aria-label="访问方式"><span id="connectionMode">云端访问</span><a id="connectionSwitch" href="http://192.168.0.1:8090/">局域网直连</a></div>
+    <section class="status-card" id="statusCard">
+      <div class="status-head">
+        <span class="carrier" id="carrierName">中国广电</span>
+        <span class="net-badge"><b>5G</b><svg class="sig"><use href="#i-signal"/></svg></span>
+      </div>
+      <div class="status-body">
+        <div class="router-art" aria-hidden="true">
+          <div class="router-top"><i class="led"></i></div>
+          <div class="router-grille"></div>
+          <div class="router-foot">F50 Pro</div>
+        </div>
+        <div class="status-meta">
+          <span class="tag">无线网络</span>
+          <strong class="state" id="netState">网络正常</strong>
+          <div class="rates">
+            <div class="rate"><span class="rate-k">↑ 上传速率</span><span class="rate-v" id="upRate">0.0<small>KB/s</small></span></div>
+            <div class="rate"><span class="rate-k">↓ 下载速率</span><span class="rate-v" id="downRate">0.0<small>KB/s</small></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab active" data-tab="wifi">Wi-Fi</button>
+      <button class="tab" data-tab="net">网络</button>
+      <button class="tab" data-tab="dev">设备</button>
+    </nav>
+
+    <section class="panel active" data-panel="wifi">
+      <article class="card wide wifi-card">
+        <div class="wifi-main">
+          <div class="row-between">
+            <h2 class="card-title">Wi-Fi 设置</h2>
+            <button class="band" id="bandBtn"><span id="bandText">5GHz</span><svg><use href="#i-swap"/></svg></button>
+          </div>
+          <p class="ssid" id="ssidText">F50-Demo</p>
+          <div class="pw-row">
+            <span class="label">密码：</span>
+            <span class="pw" id="pwText">••••••••</span>
+            <button class="ghost-btn" id="eyeBtn" aria-label="显示密码"><svg><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
+        <div class="qr-wrap" id="qrWrap">
+          <div class="qr-grid" id="qrGrid"></div>
+          <span class="qr-cap">扫描二维码连接</span>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="card tool" id="nfcCard">
+          <div class="tool-head"><span class="tool-name">NFC</span></div>
+          <p class="tool-desc">碰一碰快速连接 Wi-Fi</p>
+          <div class="nfc-foot">
+            <div class="nfc-net"><span class="k">Wi-Fi</span><span class="v">F50-<br>Demo</span></div>
+            <span class="nfc-badge">N</span>
+          </div>
+        </article>
+
+        <article class="card tool" id="secCard">
+          <div class="tool-head"><span class="tool-name">安全防护</span></div>
+          <p class="tool-desc ok-text">安全防护中</p>
+          <div class="shield-wrap"><svg class="shield"><use href="#i-shield"/></svg></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="panel" data-panel="net">
+      <div class="grid">
+        <article class="card tool switch-card">
+          <span class="tool-name">移动数据</span>
+          <button class="switch on" data-switch="mobile"><i></i></button>
+        </article>
+
+        <article class="card tool switch-card">
+          <span class="tool-name">网络漫游</span>
+          <button class="switch" data-switch="roaming"><i></i></button>
+        </article>
+
+        <article class="card stat link" id="flowCard">
+          <h2 class="card-title">数据流量</h2>
+          <div class="bar"><i id="flowBar" style="width:0%"></i></div>
+          <p class="sub" id="flowText">读取中…</p>
+        </article>
+
+        <article class="card stat link" id="simCard">
+          <h2 class="card-title">SIM 卡管理</h2>
+          <div class="sim-mini" id="simMini">
+            正在读取卡槽…
+          </div>
+        </article>
+
+        <article class="card tool" id="esimCard" hidden>
+          <div class="tool-head"><span class="tool-ico esim"><svg><use href="#i-sim"/></svg></span><span class="tool-name">eSIM</span></div>
+          <p class="tool-desc" id="esimText">点击读取卡内配置</p>
+        </article>
+
+
+        <article class="card tool" id="cellsCard"><div class="tool-head"><span class="tool-ico blue"><svg><use href="#i-globe"/></svg></span><span class="tool-name">基站数据</span></div><p class="tool-desc">当前小区与 4G / 5G 邻区</p></article>
+
+        <article class="card tool" id="diagCard"><div class="tool-head"><span class="tool-ico blue"><svg><use href="#i-pulse"/></svg></span><span class="tool-name">诊断与测速</span></div><p class="tool-desc">网络连通性 · 上下行速率</p></article>
+
+
+
+        <article class="card tool" id="netmodeCard">
+          <div class="tool-head"><span class="tool-ico blue"><svg><use href="#i-globe"/></svg></span><span class="tool-name">网络模式</span></div>
+          <p class="tool-desc" id="netmodeText">5G/4G/3G</p>
+        </article>
+
+        <article class="card tool" id="gameCard" hidden>
+          <div class="tool-head"><span class="game-logo">G</span><span class="tool-name">UU 游戏加速</span></div>
+          <p class="tool-desc">UU 路由插件</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="panel" data-panel="dev">
+      <div class="grid">
+        <article class="card stat" id="clientsCard">
+          <h2 class="card-title">接入设备</h2>
+          <p class="sub">当前在线</p>
+          <div class="clients-foot">
+            <span class="big-value"><b id="clientCount">—</b> 台</span>
+            <svg class="dim big"><use href="#i-devices"/></svg>
+          </div>
+        </article>
+
+        <article class="card stat" id="storageCard">
+          <h2 class="card-title">我的存储</h2>
+          <p class="sub">可用容量/总容量</p>
+          <p class="storage-line"><b id="storageText">49.46GB/64GB</b></p>
+          <div class="bar blue"><i id="storageBar" style="width:77%"></i></div>
+        </article>
+
+
+
+
+
+        <article class="card tool" id="smsCard">
+          <div class="tool-head"><span class="tool-ico green"><svg><use href="#i-sms"/></svg></span><span class="tool-name">短信</span></div>
+          <p class="tool-desc" id="smsText">读取中…</p>
+        </article>
+
+        <article class="card tool" id="phoneCard"><div class="tool-head"><span class="tool-ico green"><svg><use href="#i-phone"/></svg></span><span class="tool-name">电话</span></div><p class="tool-desc">拨号与通话记录</p></article>
+        <article class="card tool" id="dsCard">
+          <div class="tool-head"><span class="tool-ico ds"><svg><use href="#i-deepseek"/></svg></span><span class="tool-name">DeepSeek</span></div>
+          <p class="tool-desc">文字对话 · 可执行终端命令</p>
+        </article>
+
+        <article class="card tool" id="guideCard">
+          <div class="tool-head"><span class="tool-ico orange"><svg><use href="#i-book"/></svg></span><span class="tool-name">使用指南</span></div>
+        </article>
+
+
+
+
+
+        <article class="card tool" id="upgradeCard">
+          <div class="tool-head"><span class="tool-ico green"><svg><use href="#i-upgrade"/></svg></span><span class="tool-name">系统版本</span></div>
+          <p class="tool-desc" id="versionText">F50ProV1.0.0B28</p>
+        </article>
+        <article class="card tool" id="rebootCard">
+          <div class="tool-head"><span class="tool-ico blue"><svg><use href="#i-power"/></svg></span><span class="tool-name">重启</span></div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <div class="sheet-scrim" id="scrim"></div>
+
+  <section class="sheet hidden" id="sheet" aria-hidden="true">
+    <header class="sheet-nav">
+      <button class="nav-btn" id="sheetBack"><svg><use href="#i-back"/></svg></button>
+      <h2 id="sheetTitle">详情</h2>
+      <span class="nav-spacer"></span>
+    </header>
+    <div class="sheet-body" id="sheetBody"></div>
+  </section>
+</div>
+
+<script>window.API_ROOT = '/cgi-bin';</script>
+<script>window.F50_CLOUD_URL = window.F50_CLOUD_URL || 'https://f50.example.com';</script>
+<script src="app.js?v=4a5b75fcb2262adb"></script>
+<script src="reef.js?v=4a5b75fcb2262adb"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; AND=/proc/1/root; else D=/data/adb/openclaw/rootfs/host/f50-app; AND=; fi
+. "$D/cgi-auth.sh"
+cgi_auth_check || {
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"unauthorized"}\n'
+  exit 0
+}
+export PATH=/system/bin:$PATH
+mkdir -p $D/state 2>/dev/null
+NOW=$(date +%s)
+
+set -- $(cat $D/state/net 2>/dev/null); P_TS=$1; P_RX=$2; P_TX=$3
+set -- $(awk '/br0:/ {print $2, $10}' /proc/net/dev); RX=$1; TX=$2
+[ -z "$RX" ] && RX=0
+[ -z "$TX" ] && TX=0
+
+UP=0; DOWN=0
+if [ -n "$P_TS" ] && [ "$NOW" -gt "$P_TS" ] 2>/dev/null; then
+  DT=$((NOW - P_TS))
+  [ "$DT" -lt 1 ] && DT=1
+  UP=$(awk -v a=$RX -v b=$P_RX -v d=$DT 'BEGIN{v=(a-b)/1024/d; if(v<0)v=0; printf "%.1f", v}')
+  DOWN=$(awk -v a=$TX -v b=$P_TX -v d=$DT 'BEGIN{v=(a-b)/1024/d; if(v<0)v=0; printf "%.1f", v}')
+fi
+echo "$NOW $RX $TX" > $D/state/net
+
+lastof() { printf '%s' "$1" | sed -e 's/^\[//' -e 's/\]$//' | awk -F, '{for(i=NF;i>0;i--){g=$i; if(g!="" && g!="Unknown"){print g; exit}}}'; }
+CARRIER=$(lastof "$(getprop gsm.operator.alpha)")
+[ -z "$CARRIER" ] && CARRIER="无服务"
+NT=$(lastof "$(getprop gsm.network.type)")
+case "$NT" in
+  NR_SA|NR_NSA) NT=5G ;;
+  LTE) NT=4G ;;
+  UMTS|HSDPA|HSPA) NT=3G ;;
+  "") NT=5G ;;
+esac
+SIMSTATE=$(lastof "$(getprop gsm.sim.state)")
+[ "$SIMSTATE" = "LOADED" ] && SIMTEXT="eSIM / 卡 2" || SIMTEXT="插拔卡 1"
+
+set -- $(df -k $AND/data 2>/dev/null | tail -1 | awk '{print $2, $4}'); TOT=$1; FREE=$2
+STORAGE=$(awk -v t=$TOT -v f=$FREE 'BEGIN{printf "%.2fGB/%.0fGB", (t-f)/1048576, t/1048576}')
+SPCT=$(awk -v t=$TOT -v f=$FREE 'BEGIN{if(t>0)printf "%d", (t-f)*100/t; else print 0}')
+
+BATT=$(cat /sys/class/power_supply/battery/capacity 2>/dev/null); [ -z "$BATT" ] && BATT=0
+CLIENTS=$(/system/bin/curl -fsS -m 5 http://127.0.0.1:8091/clients | "$D/jq" -er 'if (.clients | type) == "array" then .clients | length else error("clients unavailable") end' 2>/dev/null)
+[ -n "$CLIENTS" ] || CLIENTS=null
+VERSION=$(getprop ro.build.display.id)
+UPDAYS=$(awk '{printf "%d", $1/86400}' /proc/uptime)
+USEDMB=$(awk -v r=$RX -v t=$TX 'BEGIN{printf "%.2f", (r+t)/1048576}')
+PCT=$(awk -v m=$USEDMB 'BEGIN{p=int(m/10240*100); if(p>100)p=100; printf "%d", p}')
+
+S=$(grep -m1 secret $AND/data/adb/mihomo/config.yaml 2>/dev/null | sed 's/.*secret//' | tr -dc 'A-Za-z0-9')
+MIHOMO=0
+[ "$(/system/bin/curl -s -o /dev/null -w '%{http_code}' --max-time 2 -H "Authorization: Bearer $S" http://192.168.0.1:9091/version 2>/dev/null)" = "200" ] && MIHOMO=1
+[ -f $AND/data/adb/f50-esim/eid.sha256 ] && ESIM=1 || ESIM=0
+
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\nAccess-Control-Allow-Origin: *\r\n\r\n'
+printf '{"carrier":"%s","netType":"%s","netState":"网络正常","up":%s,"down":%s,"flowUsed":"%s MB","flowPct":%s,"sim":"%s","clients":%s,"storage":"%s","storagePct":%s,"version":"%s","sms":"无未读短信","esim":"%s","clash":"%s","battery":%s,"uptime":"%s 天","ssid":"F50-Demo"}\n' \
+  "$CARRIER" "$NT" "$UP" "$DOWN" "$USEDMB" "$PCT" "$SIMTEXT" "$CLIENTS" "$STORAGE" "$SPCT" "$VERSION" \
+  "$([ "$ESIM" = "1" ] && echo 'eSIM 卡已识别' || echo '未加载 eSIM 配置')" \
+  "$([ "$MIHOMO" = "1" ] && echo 'Mihomo 运行中' || echo 'Mihomo 未运行')" "$BATT" "$UPDAYS"

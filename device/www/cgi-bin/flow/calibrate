@@ -1,0 +1,8 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; else D=/data/adb/openclaw/rootfs/host/f50-app; fi
+TOK=$(printf '%s' "$HTTP_COOKIE" | sed -n 's/.*f50auth=\([a-f0-9]*\).*/\1/p')
+if [ -z "$TOK" ] || [ "$TOK" != "$(cat "$D/reef/auth" 2>/dev/null)" ]; then
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\n\r\n{"error":"请重新登录"}\n'
+  exit 0
+fi
+printf 'Status: 410\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"请在数据流量页重新使用短信校准"}\n'

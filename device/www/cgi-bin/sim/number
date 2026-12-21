@@ -1,0 +1,19 @@
+#!/system/bin/sh
+umask 077
+D=/host/f50-app
+[ -d "$D" ] || D=/data/adb/openclaw/rootfs/host/f50-app
+fail(){ printf 'Status: %s\r\nContent-Type: application/json\r\nCache-Control: no-store\r\n\r\n{"error":"%s"}\n' "$1" "$2";exit; }
+tok=$(printf '%s' "$HTTP_COOKIE" | sed -n 's/.*f50auth=\([a-f0-9]*\).*/\1/p')
+[ -n "$tok" ] && [ "$tok" = "$(cat "$D/reef/auth")" ] || fail 401 '请重新登录'
+[ "$REQUEST_METHOD" = POST ] && [ "$CONTENT_TYPE" = application/json ] && [ "$HTTP_SEC_FETCH_SITE" != cross-site ] || fail 403 '请求无效'
+case "$CONTENT_LENGTH" in ''|*[!0-9]*) fail 400 '请求无效';; esac
+[ "$CONTENT_LENGTH" -le 256 ] || fail 413 '请求过大'
+input=$("$D/jq" -ser 'if length==1 then .[0] else error("invalid") end | select(.slot=="11" or .slot=="12") | .slot+":"+(if has("number") then (.number | select(type=="string" and (.=="" or test("^\\+?[0-9]{5,15}\\z")))) else "read" end)' 2>/dev/null) || fail 400 '号码或卡槽无效'
+slot=${input%%:*}; n=${input#*:}; file="$D/sim-numbers/$slot"
+if [ "$n" = read ]; then
+ n=''; if [ -f "$file" ]; then n=$(cat "$file") || fail 500 '读取失败'; fi
+else
+ mkdir -p "$D/sim-numbers" && printf '%s\n' "$n" >"$file.$$" && mv "$file.$$" "$file" || fail 500 '保存失败'
+fi
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n'
+"$D/jq" -cn --arg slot "$slot" --arg number "$n" '{slot:$slot,number:$number}'

@@ -1,0 +1,6 @@
+#!/system/bin/sh
+# F50 flow core (Node) inside the existing Debian chroot; busybox httpd runs as root on the Android host.
+if [ -d /host/f50-app ]; then
+  exec /usr/local/bin/node /host/f50-app/flow-core.mjs cbn
+fi
+exec /data/adb/magisk/busybox chroot /data/adb/openclaw/rootfs /usr/local/bin/node /host/f50-app/flow-core.mjs cbn

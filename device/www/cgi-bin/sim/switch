@@ -1,0 +1,18 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; AND=/proc/1/root; else D=/data/adb/openclaw/rootfs/host/f50-app; AND=; fi
+. "$D/cgi-auth.sh"
+cgi_auth_check || {
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"unauthorized"}\n'
+  exit 0
+}
+export PATH=/system/bin:$PATH
+if [ "$REQUEST_METHOD" != "POST" ]; then
+ printf 'Status: 405\r\nContent-Type: application/json\r\n\r\n{"error":"method"}'
+ exit 0
+fi
+SLOT=$(printf '%s' "$QUERY_STRING" | sed -n 's/^slot=\([0-9]*\)$/\1/p')
+case "$SLOT" in 11|12) ;; *) printf 'Status: 400\r\nContent-Type: application/json\r\n\r\n{"error":"bad slot"}'; exit 0;; esac
+OUT=$(sh "$D/sim-control.sh" start "$SLOT")
+CODE=$?
+if [ "$CODE" != 0 ]; then printf 'Status: 400\r\n'; fi
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n%s\n' "$OUT"

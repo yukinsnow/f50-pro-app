@@ -1,0 +1,20 @@
+#!/system/bin/sh
+export PATH=/system/bin:$PATH
+if [ -n "${F50_APP_DIR:-}" ] && [ -d "$F50_APP_DIR" ]; then D=$F50_APP_DIR
+elif [ -d /host/f50-app ]; then D=/host/f50-app
+else D=/data/adb/openclaw/rootfs/host/f50-app; fi
+BODY=$(head -c 2048)
+P=$(printf '%s' "$BODY" | sed -n 's/.*"password"[ ]*:[ ]*"\([^"]*\)".*/\1/p')
+OK=0
+if [ -n "$P" ] && [ -f "$D/private/login.salt" ] && [ -f "$D/private/login.sha256" ] && [ -f "$D/reef/auth" ]; then
+  S=$(tr -d '\r\n' < "$D/private/login.salt")
+  E=$(tr -d '\r\n' < "$D/private/login.sha256")
+  G=$(printf '%s' "$S:$P" | sha256sum | cut -d' ' -f1)
+  [ -n "$G" ] && [ "$G" = "$E" ] && OK=1
+fi
+if [ "$OK" = 1 ]; then
+  TOKEN=$(tr -d '\r\n' < "$D/reef/auth")
+  printf 'Status: 200\r\nContent-Type: application/json\r\nSet-Cookie: f50auth=%s; Path=/; Max-Age=31536000; HttpOnly; SameSite=Lax\r\nCache-Control: no-store\r\n\r\n{"ok":true}\n' "$TOKEN"
+else
+  printf 'Status: 401\r\nContent-Type: application/json\r\nCache-Control: no-store\r\n\r\n{"ok":false}\n'
+fi

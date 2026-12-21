@@ -1,0 +1,16 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; AND=/proc/1/root; else D=/data/adb/openclaw/rootfs/host/f50-app; AND=; fi
+. "$D/cgi-auth.sh"
+cgi_auth_check || {
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"unauthorized"}\n'
+  exit 0
+}
+export PATH=/system/bin:$PATH
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n'
+if [ "$REQUEST_METHOD" = "POST" ]; then
+  BODY=$(head -c 8192)
+  [ -n "$BODY" ] || BODY='{}'
+  printf '%s' "$BODY" | /system/bin/curl -sS -m 28 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8091/uu/stop || printf '{"ok":false,"error":"短信服务连接失败，请勿重复发送"}'
+else
+  printf '{"ok":false,"error":"只允许 POST 发送短信"}'
+fi

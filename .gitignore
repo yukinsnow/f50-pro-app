@@ -1,0 +1,17 @@
+node_modules/
+logs/
+shots/
+data/
+private/
+reef/
+*.log
+*.tgz
+*.key
+.secrets/
+device/sms-bridge
+.DS_Store
+.env
+*.pem
+
+__pycache__/
+*.pyc

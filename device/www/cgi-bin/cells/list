@@ -1,0 +1,11 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; AND=/proc/1/root; else D=/data/adb/openclaw/rootfs/host/f50-app; AND=; fi
+. "$D/cgi-auth.sh"
+cgi_auth_check || {
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"unauthorized"}\n'
+  exit 0
+}
+export PATH=/system/bin:$PATH
+printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n'
+[ "$REQUEST_METHOD" = "GET" ] || { printf '{"error":"method"}'; exit 0; }
+/system/bin/curl -sS -m 25 http://127.0.0.1:8091/cells || printf '{"ok":false,"error":"短信服务连接失败"}'

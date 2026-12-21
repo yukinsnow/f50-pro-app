@@ -1,0 +1,21 @@
+#!/system/bin/sh
+if [ -d /host/f50-app ]; then D=/host/f50-app; elif [ -d /data/adb/openclaw/rootfs/host/f50-app ]; then D=/data/adb/openclaw/rootfs/host/f50-app; else D=/data/adb/openclaw/rootfs/host/f50-app; fi
+. "$D/cgi-auth.sh"
+cgi_auth_check || {
+  printf 'Status: 401\r\nContent-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n{"error":"unauthorized"}\n'
+  exit 0
+}
+export PATH=/system/bin:$PATH
+reply() { [ "$1" != 0 ] && printf 'Status: 400\r\n'; printf 'Content-Type: application/json; charset=utf-8\r\nCache-Control: no-store\r\n\r\n%s\n' "$2"; exit 0; }
+[ "$REQUEST_METHOD" = POST ] || { printf 'Status: 405\r\nContent-Type: application/json\r\n\r\n{"error":"method"}'; exit 0; }
+LEN=${CONTENT_LENGTH:-0}; case "$LEN" in *[!0-9]*|'') LEN=0;; esac
+[ "$LEN" -gt 0 ] && [ "$LEN" -le 34000 ] || reply 1 '{"error":"请求无效"}'
+BODY=$(head -c "$LEN")
+OP=$(printf '%s' "$BODY" | "$D/jq" -r '.op // ""' 2>/dev/null)
+case "$OP" in
+ switch|delete) ARG=$(printf '%s' "$BODY" | "$D/jq" -r '.iccid // ""' 2>/dev/null | grep -E '^[0-9]{18,22}$');;
+ download) ARG=$(printf '%s' "$BODY" | "$D/jq" -r '.payload // ""' 2>/dev/null | grep -E '^enc1\.[A-Za-z0-9_.-]+$');;
+ *) reply 1 '{"error":"不支持的操作"}';;
+esac
+[ -n "$ARG" ] || reply 1 '{"error":"参数无效"}'
+OUT=$(sh "$D/esim-control.sh" "$OP" "$ARG"); reply $? "$OUT"
