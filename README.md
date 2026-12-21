@@ -1,4 +1,7 @@
-# F50 Pro 控制台
+<h1 align="center">
+  <img src="public/icon-192.png" width="112" alt="F50 Pro 控制台应用图标"><br>
+  F50 Pro 控制台
+</h1>
 
 **专为中兴 F50 Pro（MU3356 · Android 15）打造的自建卡片式 Web 控制台。**  
 打开浏览器就能用，可添加到主屏幕（PWA）：局域网直连，也可以挂到自己的公网域名上。
@@ -6,6 +9,8 @@
 > **⚠️ 仅适用于 F50 Pro，且需要 Root（Magisk）与基础运行环境。**  
 > 不是通用 App，也不提供一键刷机包；不同固件/机型请勿直接套用。Root 与部署风险自担，操作前务必备份。  
 > Root 步骤与风险说明已开源：[**yukinsnow/f50pro-b28-root-guide**](https://github.com/yukinsnow/f50pro-b28-root-guide)。
+
+> **动手部署：** 手动部署与 AI 辅助部署教程见 **[docs/DEPLOY.md](docs/DEPLOY.md)**；后端插件与端口说明见 [docs/BACKEND.md](docs/BACKEND.md)。
 
 <p align="center">
   <img src="docs/showcase/02-network.png" width="320" alt="网络与功能卡片">
@@ -144,7 +149,7 @@
 - **按卡流量校准**：按插入 SIM 的归属 PLMN 自动识别运营商（可手动改选），支持短信校准（移动 10086/CXLL、联通 10010/CXLL、电信 10001/108，先预览再确认）、自定义 HTTPS API、官方营业厅 + 手动填写、广电 JSON 导入；校准后按 **F50 实际蜂窝流量** 自动扣减，换卡/换槽不误扣；详情见 [docs/FLOW-CARRIERS.md](docs/FLOW-CARRIERS.md)、[docs/CBN-FLOW.md](docs/CBN-FLOW.md)。
 - **网络工具**：网络诊断、上下行测速历史、接入设备（名称/IP/MAC）、基站数据（只读当前小区 + 邻区）、Wi‑Fi 二维码/NFC、Samba/存储。
 - **体验**：PWA、离线启动页、页面更新提示与强制更新、推送通知（SMS/来电/未接）。
-- 更多后端桥接与实现约定见 [docs/BACKEND.md](docs/BACKEND.md)。
+- 部署教程见 [docs/DEPLOY.md](docs/DEPLOY.md)，更多后端桥接与实现约定见 [docs/BACKEND.md](docs/BACKEND.md)。
 
 ## 后端插件与依赖一览
 
@@ -174,7 +179,7 @@ device/               部署到 F50 的脚本、CGI、Go 源码与静态副本�
 device/www/cgi-bin/   F50 上的 CGI：sms/、reef/、flow/、esim/、phone/、uu/ 等
 server.mjs            可选云端网关（登录、转发、Web Push、SSH）
 sms-bridge/           sms-bridge Go 源码（静态编译为 device/sms-bridge 后部署）
-docs/                 后端部署、流量校准文档与脱敏截图（docs/showcase）
+docs/                 部署教程（DEPLOY.md）、后端说明、流量校准文档与脱敏截图（docs/showcase）
 scripts/              prepare-web.py 构建同步、capture-showcase.cjs 演示截图、setup-auth.mjs 登录初始化
 tests/                离线测试（Node / Playwright / Python）
 ```
